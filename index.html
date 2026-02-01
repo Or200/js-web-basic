@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      #displayBox {
+        height: 100px;
+        width: 100px;
+        border: 5px solid black;
+        background-color: white;
+      }
+
+      body{
+        background-color: white;
+        color: black;
+      }
+    </style>
+    <title>Document</title>
+  </head>
+  <body>
+    <input id="userColor" />
+    <button id="btn">Submit</button>
+    <div id="displayBox"></div>
+    <button id="n-btn">night mode</button>
+
+    <script>
+      const box = document.getElementById("displayBox");
+      const btun = document.getElementById("btn");
+      const inpt = document.getElementById("userColor");
+      const nbtn = document.getElementById("n-btn");
+      const mbody1 = document.body;
+
+      btun.addEventListener("click", () => {
+        if (!inpt.value) {
+          alert("Give color!!!");
+        } else {
+          box.style.backgroundColor = inpt.value;
+          inpt.value = "";
+        }
+      });
+
+      inpt.addEventListener("input", () => {
+        box.style.backgroundColor = inpt.value;
+      });
+
+      nbtn.addEventListener("click", () => {
+        console.log(box.style.backgroundColor);
+        
+        // if (this.style.backgroundColor === "black") {
+        //   mbody1.style.backgroundColor = "white";
+        //   box.style.border = "5px solid black";
+        //   mbody1.style.color = "black";
+        // } else {
+        //   mbody1.style.backgroundColor = "black";
+        //   box.style.border = "5px solid white";
+        //   mbody1.style.color = "white";
+        // }
+      });
+    </script>
+  </body>
+</html>
